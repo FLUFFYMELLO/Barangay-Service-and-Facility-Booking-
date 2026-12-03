@@ -21,8 +21,8 @@
     <nav class="nav-menu">
       <a href="admin-dashboard.html" class="active">Dashboard</a>
       <a href="#">Facility Bookings</a>
-      <a href="#">Equipment</a>
-      <a href="#">Residents</a>
+      <a href="#">Equipment Bookings</a>
+      <a href="#">Account Creation Requests</a>
     </nav>
 
     <a href="login.html" class="logout-btn">Log Out</a>
@@ -34,7 +34,7 @@
     <!-- Welcome banner -->
     <div class="welcome-banner">
       <h1>Admin Control Panel</h1>
-      <p>Review pending facility bookings, equipment requests, and resident records.</p>
+      <p>Review facility and equipment bookings, calendar availability, and pending resident accounts.</p>
     </div>
 
     <!-- Overview statistics -->
@@ -47,4 +47,106 @@
       </div>
 
       <div class="stat-card">
-        <span class="stat-label
+        <span class="stat-label">Item &amp; Facility Availability</span>
+        <p class="stat-text">Toggle which barangay facilities, equipment, and services are available for resident booking.</p>
+        <a href="#" class="manage-btn">Manage Availability</a>
+      </div>
+    </div>
+
+    <!-- Calendar and daily requests -->
+    <h2 class="section-title">Availability and daily requests</h2>
+    <div class="calendar-layout">
+
+      <!-- Monthly calendar -->
+      <section class="calendar-card">
+        <div class="calendar-header">
+          <h3>December 2026</h3>
+          <span class="calendar-filter">All resources</span>
+        </div>
+
+        <!-- Weekday labels -->
+        <div class="weekdays">
+          <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+        </div>
+
+        <!-- Day cells (green = available, red = some full) -->
+        <div class="calendar-grid">
+          <!-- December 2026 starts on a Tuesday -->
+          <span class="day empty"></span>
+          <span class="day empty"></span>
+
+          <button class="day available"><strong>1</strong><small>Available</small></button>
+          <button class="day available"><strong>2</strong><small>Available</small></button>
+          <button class="day full selected"><strong>3</strong><small>Some full</small></button>
+          <button class="day available"><strong>4</strong><small>Available</small></button>
+          <button class="day full"><strong>5</strong><small>Some full</small></button>
+
+          <button class="day available"><strong>6</strong><small>Available</small></button>
+          <button class="day available"><strong>7</strong><small>Available</small></button>
+          <button class="day full"><strong>8</strong><small>Some full</small></button>
+          <button class="day available"><strong>9</strong><small>Available</small></button>
+          <button class="day available"><strong>10</strong><small>Available</small></button>
+          <button class="day full"><strong>11</strong><small>Some full</small></button>
+          <button class="day full"><strong>12</strong><small>Some full</small></button>
+
+          <button class="day available"><strong>13</strong><small>Available</small></button>
+          <button class="day available"><strong>14</strong><small>Available</small></button>
+          <button class="day available"><strong>15</strong><small>Available</small></button>
+          <button class="day full"><strong>16</strong><small>Some full</small></button>
+          <button class="day available"><strong>17</strong><small>Available</small></button>
+          <button class="day full"><strong>18</strong><small>Some full</small></button>
+          <button class="day available"><strong>19</strong><small>Available</small></button>
+
+          <button class="day available"><strong>20</strong><small>Available</small></button>
+          <button class="day full"><strong>21</strong><small>Some full</small></button>
+          <button class="day available"><strong>22</strong><small>Available</small></button>
+          <button class="day available"><strong>23</strong><small>Available</small></button>
+          <button class="day full"><strong>24</strong><small>Some full</small></button>
+          <button class="day available"><strong>25</strong><small>Available</small></button>
+          <button class="day available"><strong>26</strong><small>Available</small></button>
+
+          <button class="day available"><strong>27</strong><small>Available</small></button>
+          <button class="day available"><strong>28</strong><small>Available</small></button>
+          <button class="day full"><strong>29</strong><small>Some full</small></button>
+          <button class="day available"><strong>30</strong><small>Available</small></button>
+          <button class="day available"><strong>31</strong><small>Available</small></button>
+        </div>
+      </section>
+
+      <!-- Selected date details -->
+      <aside class="details-card">
+        <h3>December 3, 2026</h3>
+        <p class="details-meta">1 resident &middot; 2 requests</p>
+        <p class="details-group">Grouped by resident</p>
+
+        <!-- Resident request -->
+        <div class="details-box">
+          <h4>Juan Dela Cruz</h4>
+          <ul class="item-list">
+            <li><span>Multi-purpose hall</span><span>&times; 1</span></li>
+            <li><span>Folding tables</span><span>&times; 6</span></li>
+          </ul>
+          <p class="pending-note">2 pending requests</p>
+        </div>
+
+        <!-- Daily totals -->
+        <div class="details-box">
+          <h4>Daily totals</h4>
+          <ul class="item-list">
+            <li><span>Facilities</span><span>&times; 1</span></li>
+            <li><span>Equipment units</span><span>&times; 6</span></li>
+          </ul>
+          <p class="details-meta">Two requests under one resident</p>
+        </div>
+
+        <p class="details-hint">Select any date to review its requests.</p>
+      </aside>
+    </div>
+
+    <!-- Calendar legend -->
+    <p class="legend">Green = stock available across resources &middot; Red = at least one item is full; check each item before booking.</p>
+
+  </main>
+
+</body>
+</html>
