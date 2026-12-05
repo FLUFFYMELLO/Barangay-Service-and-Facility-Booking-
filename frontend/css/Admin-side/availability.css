@@ -1,0 +1,282 @@
+/*Availability.html uses this file*/
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0px;
+    min-height: 100vh;
+    padding-top: 80px;
+    background-color: #f1f4f8;
+    color: #14304d;
+}
+
+
+
+/*This is for header CSS*/
+.header-bar{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(90deg, #1d8fe1 0%, #26a0f5 65%, #7ec8fa 100%);
+    height: 80px;
+    position: fixed;
+    right: 0;
+    left: 0;
+    top: 0;
+    z-index: 10;
+}
+
+#left-content{ /*Logo and title*/
+    display: flex;
+    align-items: center;
+    padding-left: 20px;
+    width: 300px;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+#logo-placeholder{ /*Replace this div with an <img> like the user side*/
+    height: 44px;
+    width: 44px;
+    margin-right: 12px;
+    border-radius: 100px;
+    background-color: rgba(255, 255, 255, 0.5);
+    border: 1px solid white;
+}
+
+#admin-tag{
+    margin-left: 10px;
+    padding: 3px 12px;
+    font-size: 13px;
+    font-weight: normal;
+    background-color: rgba(255, 255, 255, 0.3);
+    border-radius: 20px;
+}
+
+#middle-content{ /*Navigation links*/
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    gap: 10px;
+}
+
+.nav-link{
+    padding: 8px 16px;
+    font-size: 15px;
+    font-weight: bold;
+    color: #14304d;
+    text-decoration: none;
+    border-radius: 20px;
+}
+
+.nav-link:hover{
+    background-color: rgba(255, 255, 255, 0.4);
+}
+
+.nav-link.active{ /*Current page*/
+    background-color: #a6d96a;
+}
+
+#right-content{
+    display: flex;
+    align-items: center;
+    justify-content: right;
+    padding-right: 20px;
+    flex-shrink: 0;
+    width: 300px;
+}
+
+#logout-btn{
+    padding: 10px 22px;
+    font-size: 15px;
+    font-weight: bold;
+    color: #14304d;
+    text-decoration: none;
+    background-color: rgba(255, 255, 255, 0.55);
+    border-radius: 20px;
+}
+
+#logout-btn:hover{
+    background-color: white;
+}
+
+/*Page title (same idea as the welcome texts)*/
+.welcome-text{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin: 40px 60px 0 60px;
+    padding: 20px 30px;
+    font-size: 16px;
+    background-color: #f8fafc;
+    border-left: 4px solid #1d8fe1;
+    color: #333;
+}
+
+.welcome-title{
+    margin: 0 0 8px 0;
+    font-size: 30px;
+    color: #1d8fe1;
+}
+
+.welcome-text p{
+    margin: 0;
+}
+
+/*Contents*/
+.booking-contents{
+    margin: 40px 60px 60px 60px;
+}
+
+/*Back button*/
+#back-btn{
+    padding: 10px 18px;
+    font-size: 15px;
+    font-weight: bold;
+    color: #14304d;
+    text-decoration: none;
+    background-color: white;
+    border: 1px solid #cbd5df;
+    border-radius: 8px;
+}
+
+#back-btn:hover{
+    background-color: #e8f3fc;
+}
+
+/*Category bars (same as the user side)*/
+.header-container{
+    margin: 30px 0 0 0;
+    padding: 4px 20px;
+    background: linear-gradient(90deg, #1d8fe1 0%, #26a0f5 65%, #7ec8fa 100%);
+    border-radius: 5px;
+}
+
+.header-container:first-of-type{
+    margin-top: 0;
+}
+
+.option-titles{
+    margin: 8px 0;
+    font-size: 18px;
+    color: white;
+}
+
+.option-containers{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    column-gap: 30px;
+    margin-top: 16px;
+}
+
+/*Option boxes*/
+.booking-options{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-color: white;
+    min-height: 140px;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.option-title-container h2{
+    margin: 0;
+    font-size: 18px;
+}
+
+.option-footer{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 30px;
+}
+
+/*Available / Unavailable label*/
+.option-availability{
+    padding: 5px 14px;
+    font-size: 13px;
+    font-weight: bold;
+    background-color: #dff3e5;
+    color: #17692f;
+    border-radius: 20px;
+}
+
+.option-availability.unavailable{
+    background-color: #fde1e1;
+    color: #a82a1d;
+}
+
+/*Yes / No buttons*/
+.option-button-container{
+    display: flex;
+    padding: 3px;
+    background-color: #e9eef3;
+    border-radius: 8px;
+}
+
+.toggle-btn{
+    padding: 8px 18px;
+    font-size: 14px;
+    font-weight: bold;
+    background-color: transparent;
+    color: #4a6075;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.toggle-btn.selected{
+    background-color: #bcdcf8;
+    color: #14304d;
+}
+
+/*Save*/
+.save-container{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 40px;
+    padding: 18px 24px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.save-container p{
+    margin: 0;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.save-container .footer-note{
+    margin-top: 4px;
+    font-size: 13px;
+    font-weight: normal;
+    color: gray;
+}
+
+#save-btn{
+    padding: 14px 34px;
+    font-size: 15px;
+    font-weight: bold;
+    background-color: #1d7fc1;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#save-btn:hover{
+    background-color: #166aa3;
+}
+
+#save-message{
+    min-height: 22px;
+    margin: 12px 0 0 0;
+    font-size: 15px;
+    color: #17692f;
+}

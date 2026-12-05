@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Item &amp; Facility Availability</title>
+    <link rel="stylesheet" href="../../css/Admin-side/availability.css">
+</head>
+
+<body>
+
+    <!--HEADER-->
+    <div class="header-bar">
+        <div class="header-contents" id="left-content">
+            <div id="logo-placeholder"></div>
+            Barangay Portal <span id="admin-tag">Admin</span>
+        </div>
+
+        <div class="header-contents" id="middle-content">
+            <a class="nav-link" href="Dashboard.html">Dashboard</a>
+            <a class="nav-link" href="Facility-bookings.html">Facility Bookings</a>
+            <a class="nav-link" href="Equipment-bookings.html">Equipment Bookings</a>
+            <a class="nav-link" href="Account-requests.html">Account Creation Requests</a>
+        </div>
+
+        <div class="header-contents" id="right-content">
+            <a id="logout-btn" href="../General/login.html">Log Out</a>
+        </div>
+    </div>
+
+    <!-- Page title -->
+    <div class="welcome-text">
+        <div>
+            <h2 class="welcome-title">Item &amp; Facility Availability</h2>
+            <p>Control booking availability across facilities, equipment, and services.</p>
+        </div>
+        <a id="back-btn" href="Dashboard.html">&larr; Back to Dashboard</a>
+    </div>
+
+    <!-- All the options -->
+    <div class="booking-contents">
+
+        <!--FACILITIES-->
+        <div class="header-container">
+            <h1 class="option-titles" id="facilities"><b>FACILITIES</b></h1>
+        </div>
+        <div class="option-containers">
+            <div class="booking-options">
+                <div class="option-title-container">
+                    <h2><b>Outdoor Event Place</b></h2>
+                </div>
+                <div class="option-footer">
+                    <span class="option-availability">Available</span>
+                    <div class="option-button-container">
+                        <button class="toggle-btn yes-btn selected">Yes</button>
+                        <button class="toggle-btn no-btn">No</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="booking-options">
+                <div class="option-title-container">
+                    <h2><b>Multipurpose Gym</b></h2>
+                </div>
+                <div class="option-footer">
+                    <span class="option-availability">Available</span>
+                    <div class="option-button-container">
+                        <button class="toggle-btn yes-btn selected">Yes</button>
+                        <button class="toggle-btn no-btn">No</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="booking-options">
+                <div class="option-title-container">
+                    <h2><b>Multi Purpose Hall</b></h2>
+                </div>
+                <div class="option-footer">
+                    <span class="option-availability">Available</span>
+                    <div class="option-button-container">
+                        <button class="toggle-btn yes-btn selected">Yes</button>
+                        <button class="toggle-btn no-btn">No</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!--EQUIPMENT-->
+        <div class="header-container">
+            <h1 class="option-titles" id="equipments"><b>EQUIPMENTS</b></h1>
+        </div>
+        <div class="option-containers">
+            <div class="booking-options">
+                <div class="option-title-container">
+                    <h2><b>Tables (20 units)</b></h2>
+                </div>
+                <div class="option-footer">
+                    <span class="option-availability">Available</span>
+                    <div class="option-button-container">
+                        <button class="toggle-btn yes-btn selected">Yes</button>
+                        <button class="toggle-btn no-btn">No</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="booking-options">
+                <div class="option-title-container">
+                    <h2><b>Chairs (0 units)</b></h2>
+                </div>
+                <div class="option-footer">
+                    <span class="option-availability unavailable">Unavailable</span>
+                    <div class="option-button-container">
+                        <button class="toggle-btn yes-btn">Yes</button>
+                        <button class="toggle-btn no-btn selected">No</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="booking-options">
+                <div class="option-title-container">
+                    <h2><b>Tents (0 units)</b></h2>
+                </div>
+                <div class="option-footer">
+                    <span class="option-availability unavailable">Unavailable</span>
+                    <div class="option-button-container">
+                        <button class="toggle-btn yes-btn">Yes</button>
+                        <button class="toggle-btn no-btn selected">No</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!--SERVICE-->
+        <div class="header-container">
+            <h1 class="option-titles" id="services"><b>SERVICES</b></h1>
+        </div>
+        <div class="option-containers">
+            <div class="booking-options">
+                <div class="option-title-container">
+                    <h2><b>1st Time Job Seeker Certificate</b></h2>
+                </div>
+                <div class="option-footer">
+                    <span class="option-availability">Available</span>
+                    <div class="option-button-container">
+                        <button class="toggle-btn yes-btn selected">Yes</button>
+                        <button class="toggle-btn no-btn">No</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="booking-options">
+                <div class="option-title-container">
+                    <h2><b>Barangay Clearance</b></h2>
+                </div>
+                <div class="option-footer">
+                    <span class="option-availability">Available</span>
+                    <div class="option-button-container">
+                        <button class="toggle-btn yes-btn selected">Yes</button>
+                        <button class="toggle-btn no-btn">No</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="booking-options">
+                <div class="option-title-container">
+                    <h2><b>Barangay Indigency</b></h2>
+                </div>
+                <div class="option-footer">
+                    <span class="option-availability">Available</span>
+                    <div class="option-button-container">
+                        <button class="toggle-btn yes-btn selected">Yes</button>
+                        <button class="toggle-btn no-btn">No</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!--SAVE-->
+        <div class="save-container">
+            <div>
+                <p>Saved changes update the Resident Portal</p>
+                <p class="footer-note">Zero-stock equipment stays unavailable even if booking is enabled.</p>
+            </div>
+            <button id="save-btn">Save Availability</button>
+        </div>
+        <p id="save-message"></p>
+    </div>
+
+    <script src="../../js/Admin-side/availability.js"></script>
+</body>
+
+</html>

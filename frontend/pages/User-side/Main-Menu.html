@@ -1,4 +1,3 @@
-<!-- ===================== HTML ===================== -->
 <!DOCTYPE html>
 <html lang="en">
 
@@ -18,7 +17,7 @@
         <div class="header-contents" id="left-content">
             <div id="logo">
                 <img id="logo-placeholder"
-                    src="https://th.bing.com/th/id/OIP.9ThwTpyI3OzYvVlFDG9hZgHaEr?w=248&h=180&c=7&r=0&o=7&pid=1.7&rm=3"
+                    src="https://th.bing.com/th/id/OIP.9ThwTpyI3OzYvVlFDG9hZgHaEr?w=248&amp;h=180&amp;c=7&amp;r=0&amp;o=7&amp;pid=1.7&amp;rm=3"
                     alt="Barangay Logo">
             </div>
         </div>
@@ -52,183 +51,249 @@
     </div>
 
     <!-- All the options -->
-
     <div class="booking-contents">
-        <!--AVAILABILITY SUMMARY-->
-        <div class="availability-summary">
-            <div class="summary-info">
-                <span class="summary-label">Available</span>
-                <div class="summary-main">
-                    <span class="summary-number">20</span>
-                    <div class="summary-text">
-                        <p class="summary-title">Tables in stock</p>
-                        <p class="summary-subtitle">Choose a date to see item-specific availability.</p>
-                    </div>
-                </div>
-            </div>
-            <button class="summary-btn">Check availability</button>
-        </div>
 
         <!--FACILITIES-->
         <div class="header-container">
             <h1 class="option-titles" id="facilities"><b>FACILITIES</b></h1>
         </div>
-
-        <!-- left side -->
         <div class="option-containers">
-            <div class="booking-options left-side" id="barangay-hall">
+            <div class="booking-options" id="outdoor-event-place">
                 <div class="option-image-container">
-                    <img class="option-image" src="https://tse2.mm.bing.net/th/id/OIP.Mpt5vycFWIKzhCi9MffSEQHaEi?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Outdoor Event Place">
+                    <img class="option-image" src="https://tse2.mm.bing.net/th/id/OIP.Mpt5vycFWIKzhCi9MffSEQHaEi?r=0&amp;rs=1&amp;pid=ImgDetMain&amp;o=7&amp;rm=3" alt="Outdoor Event Place">
                 </div>
                 <div class="option-title-container">
                     <h2><b>Outdoor Event Place</b></h2>
                 </div>
+                <div class="option-availability-container">
+                    <p>Status: <span>Available</span></p>
+                </div>
                 <div class="option-button-container">
-                    <button class="option-btn-viewer">VIEW DETAILS / REQUEST</button>
+                    <button class="option-btn-status available">AVAILABLE</button>
                 </div>
             </div>
 
-            <!-- Center side -->
-            <div class="booking-options center-side" id="basketball-court">
+            <div class="booking-options" id="multipurpose-gym">
                 <div class="option-image-container">
                     <img class="option-image" src="https://cdn-icons-png.flaticon.com/512/14676/14676669.png" alt="Multipurpose Gym">
                 </div>
                 <div class="option-title-container">
                     <h2><b>Multipurpose Gym</b></h2>
                 </div>
+                <div class="option-availability-container">
+                    <p>Status: <span>Available</span></p>
+                </div>
                 <div class="option-button-container">
-                    <button class="option-btn-viewer">VIEW DETAILS / REQUEST</button>
+                    <button class="option-btn-status available">AVAILABLE</button>
                 </div>
             </div>
 
-            <!-- right side -->
-            <div class="booking-options right-side" id="Multi-Purpose-Hall">
+            <div class="booking-options" id="multi-purpose-hall">
                 <div class="option-image-container">
                     <img class="option-image" src="data:image/webp;base64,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" alt="Multi Purpose Hall">
                 </div>
                 <div class="option-title-container">
                     <h2><b>Multi Purpose Hall</b></h2>
                 </div>
+                <div class="option-availability-container">
+                    <p>Status: <span>Available</span></p>
+                </div>
                 <div class="option-button-container">
-                    <button class="option-btn-viewer">VIEW DETAILS / REQUEST</button>
+                    <button class="option-btn-status available">AVAILABLE</button>
                 </div>
             </div>
         </div>
 
         <!--EQUIPMENT-->
         <div class="header-container">
-            <h1 class="option-titles" id="equipments"><b>EQUIPMENTS</b></h1>
+            <h1 class="option-titles" id="equipments"><b>EQUIPMENT</b></h1>
         </div>
-        <!-- left side -->
         <div class="option-containers">
-            <div class="booking-options left-side" id="Tables">
+            <div class="booking-options" id="tables">
                 <div class="option-image-container">
-                    <img class="option-image" src="https://tse4.mm.bing.net/th/id/OIP.s6rckFpMk_1RjVu6Zc-SZAHaFj?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Tables">
+                    <img class="option-image" src="https://tse4.mm.bing.net/th/id/OIP.s6rckFpMk_1RjVu6Zc-SZAHaFj?r=0&amp;rs=1&amp;pid=ImgDetMain&amp;o=7&amp;rm=3" alt="Tables">
                 </div>
                 <div class="option-title-container">
                     <h2><b>Tables</b></h2>
                 </div>
                 <div class="option-availability-container">
-                    <p>AVAILABLE: <span>20</span></p>
+                    <p>Units available: <span>20</span></p>
                 </div>
                 <div class="option-button-container">
-                    <button class="option-btn-viewer">VIEW DETAILS / REQUEST</button>
+                    <button class="option-btn-status available">AVAILABLE</button>
                 </div>
             </div>
 
-            <!-- Center side -->
-            <div class="booking-options center-side" id="Chairs">
+            <div class="booking-options" id="chairs">
                 <div class="option-image-container">
-                    <img class="option-image" src="https://tse2.mm.bing.net/th/id/OIP.zyWvfuTSHOSRO3q9tFRzTgAAAA?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Chairs">
+                    <img class="option-image" src="https://tse2.mm.bing.net/th/id/OIP.zyWvfuTSHOSRO3q9tFRzTgAAAA?r=0&amp;rs=1&amp;pid=ImgDetMain&amp;o=7&amp;rm=3" alt="Chairs">
                 </div>
                 <div class="option-title-container">
                     <h2><b>Chairs</b></h2>
                 </div>
                 <div class="option-availability-container">
-                    <p>AVAILABLE: <span>0</span></p>
+                    <p>Units available: <span>0</span></p>
                 </div>
                 <div class="option-button-container">
-                    <button class="option-btn-viewer">VIEW DETAILS / REQUEST</button>
+                    <button class="option-btn-status not-available" disabled>NOT AVAILABLE</button>
                 </div>
             </div>
 
-            <!-- right side -->
-            <div class="booking-options right-side" id="Tents">
+            <div class="booking-options" id="tents">
                 <div class="option-image-container">
-                    <img class="option-image" src="https://tse2.mm.bing.net/th/id/OIP.KOeYgqdgpsBqvOOH4exZRAHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Tents">
+                    <img class="option-image" src="https://tse2.mm.bing.net/th/id/OIP.KOeYgqdgpsBqvOOH4exZRAHaHa?r=0&amp;rs=1&amp;pid=ImgDetMain&amp;o=7&amp;rm=3" alt="Tents">
                 </div>
                 <div class="option-title-container">
                     <h2><b>Tents</b></h2>
                 </div>
                 <div class="option-availability-container">
-                    <p>AVAILABLE: <span>0</span></p>
+                    <p>Units available: <span>0</span></p>
                 </div>
                 <div class="option-button-container">
-                    <button class="option-btn-viewer">VIEW DETAILS / REQUEST</button>
+                    <button class="option-btn-status not-available" disabled>NOT AVAILABLE</button>
                 </div>
             </div>
         </div>
 
         <!--SERVICE-->
         <div class="header-container">
-            <h1 class="option-titles" id="services"><b>SERVICE</b></h1>
+            <h1 class="option-titles" id="services"><b>SERVICES</b></h1>
         </div>
-        <!-- left side -->
         <div class="option-containers">
-            <div class="booking-options left-side" id="ID's">
+            <div class="booking-options" id="job-seeker-certificate">
                 <div class="option-image-container">
-                    <img class="option-image" src="https://tse2.mm.bing.net/th/id/OIP.Mpt5vycFWIKzhCi9MffSEQHaEi?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="1st Time Job Seeker Certificate">
+                    <img class="option-image" src="https://tse2.mm.bing.net/th/id/OIP.Mpt5vycFWIKzhCi9MffSEQHaEi?r=0&amp;rs=1&amp;pid=ImgDetMain&amp;o=7&amp;rm=3" alt="1st Time Job Seeker Certificate">
                 </div>
                 <div class="option-title-container">
                     <h2><b>1st Time Job Seeker Certificate</b></h2>
                 </div>
                 <div class="option-availability-container">
-                    <p>AVAILABLE: <span>0</span></p>
+                    <p>Status: <span>Available</span></p>
                 </div>
                 <div class="option-button-container">
-                    <button class="option-btn-viewer">VIEW DETAILS / REQUEST</button>
+                    <button class="option-btn-status available" type="button" disabled>AVAILABLE</button>
                 </div>
             </div>
 
-            <!-- Center side -->
-            <div class="booking-options center-side" id="Barangay Clearance">
+            <div class="booking-options" id="barangay-clearance">
                 <div class="option-image-container">
-                    <img class="option-image" src="https://tse2.mm.bing.net/th/id/OIP.Mpt5vycFWIKzhCi9MffSEQHaEi?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Barangay Clearance">
+                    <img class="option-image" src="https://tse2.mm.bing.net/th/id/OIP.Mpt5vycFWIKzhCi9MffSEQHaEi?r=0&amp;rs=1&amp;pid=ImgDetMain&amp;o=7&amp;rm=3" alt="Barangay Clearance">
                 </div>
                 <div class="option-title-container">
                     <h2><b>Barangay Clearance</b></h2>
                 </div>
                 <div class="option-availability-container">
-                    <p>AVAILABLE: <span>0</span></p>
+                    <p>Status: <span>Available</span></p>
                 </div>
                 <div class="option-button-container">
-                    <button class="option-btn-viewer">VIEW DETAILS / REQUEST</button>
+                    <button class="option-btn-status available" type="button" disabled>AVAILABLE</button>
                 </div>
             </div>
 
-            <!-- right side -->
-            <div class="booking-options right-side" id="none">
+            <div class="booking-options" id="barangay-indigency">
                 <div class="option-image-container">
-                    <img class="option-image" src="https://tse2.mm.bing.net/th/id/OIP.Mpt5vycFWIKzhCi9MffSEQHaEi?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Barangay Indigency">
+                    <img class="option-image" src="https://tse2.mm.bing.net/th/id/OIP.Mpt5vycFWIKzhCi9MffSEQHaEi?r=0&amp;rs=1&amp;pid=ImgDetMain&amp;o=7&amp;rm=3" alt="Barangay Indigency">
                 </div>
                 <div class="option-title-container">
                     <h2><b>Barangay Indigency</b></h2>
                 </div>
                 <div class="option-availability-container">
-                    <p>AVAILABLE: <span>0</span></p>
+                    <p>Status: <span>Available</span></p>
                 </div>
                 <div class="option-button-container">
-                    <button class="option-btn-viewer">VIEW DETAILS / REQUEST</button>
+                    <button class="option-btn-status available" type="button" disabled>AVAILABLE</button>
                 </div>
             </div>
         </div>
 
+        <!-- Selected resource status popup -->
+        <div class="status-card-overlay" id="status-card-overlay" hidden>
+            <section class="status-card" id="status-card" role="dialog" aria-modal="true" aria-labelledby="status-card-resource">
+                <button class="status-card-close" id="close-status-card" type="button" aria-label="Close resource status">&times;</button>
+                <div class="status-card-copy">
+                    <h2 class="status-card-resource" id="status-card-resource"></h2>
+                    <p class="status-card-inventory" id="status-card-inventory"></p>
+                    <p class="status-card-note">Choose a date to see item-specific availability.</p>
+                </div>
+                <button class="status-card-button" id="check-availability-button" type="button">Check availability</button>
+            </section>
+        </div>
+
         <!--NOTES-->
-        <p class="footer-note">Available stock is shown above. Choose a date to check remaining units for that item.</p>
+        <p class="footer-note">Equipment counts show rentable units. Choose a date to check availability for that day.</p>
         <p class="footer-note small">Calendar availability and bookings in this prototype use sample data.</p>
     </div>
 
+    <!-- Frontend-only date selection and booking review modal -->
+    <div class="booking-modal-overlay" id="booking-modal" hidden>
+        <section class="booking-modal" role="dialog" aria-modal="true" aria-labelledby="booking-modal-title">
+            <div class="booking-modal-header">
+                <div>
+                    <h2 class="booking-modal-title" id="booking-modal-title">Choose a date</h2>
+                    <p class="booking-modal-resource" id="booking-modal-resource"></p>
+                </div>
+                <button class="booking-modal-close" id="close-booking-modal" type="button" aria-label="Close booking dialog">&times;</button>
+            </div>
 
+            <div class="booking-modal-view" id="choose-date-view">
+                <div class="booking-selected-date">
+                    <span class="booking-selected-caption">Selected date</span>
+                    <strong id="selected-date-label">Choose an available date</strong>
+                </div>
+
+                <div class="booking-calendar-heading">
+                    <button class="booking-month-button" id="previous-month" type="button" aria-label="Previous month">&lsaquo;</button>
+                    <h3 id="calendar-month-label"></h3>
+                    <button class="booking-month-button" id="next-month" type="button" aria-label="Next month">&rsaquo;</button>
+                </div>
+                <div class="booking-calendar-legend">
+                    <span><i class="booking-legend-dot available"></i>Available</span>
+                    <span><i class="booking-legend-dot unavailable"></i>Unavailable date</span>
+                </div>
+                <div class="booking-calendar-grid" id="booking-calendar" role="group" aria-label="Available booking dates"></div>
+
+                <div class="booking-quantity" id="booking-quantity" hidden>
+                    <span>How many will you book?</span>
+                    <div class="booking-quantity-controls">
+                        <button class="booking-quantity-button" id="decrease-quantity" type="button" aria-label="Decrease quantity">-</button>
+                        <output id="booking-quantity-value" aria-live="polite">1</output>
+                        <button class="booking-quantity-button" id="increase-quantity" type="button" aria-label="Increase quantity">+</button>
+                        <p class="booking-quantity-limit" id="booking-quantity-limit"></p>
+                    </div>
+                </div>
+
+                <div class="booking-modal-actions">
+                    <button class="booking-secondary-button" id="cancel-booking" type="button">Cancel</button>
+                    <button class="booking-primary-button" id="review-booking" type="button" disabled>Review booking</button>
+                </div>
+            </div>
+
+            <div class="booking-modal-view" id="review-booking-view" hidden>
+                <p class="booking-review-intro">Check the resource, date, and quantity.</p>
+                <dl class="booking-review-details">
+                    <div>
+                        <dt>Resource</dt>
+                        <dd id="review-resource"></dd>
+                    </div>
+                    <div>
+                        <dt id="review-date-label">Date</dt>
+                        <dd id="review-date"></dd>
+                    </div>
+                    <div>
+                        <dt>Quantity</dt>
+                        <dd id="review-quantity"></dd>
+                    </div>
+                </dl>
+                <p class="booking-review-note">Prototype preview only. No booking will be sent.</p>
+                <div class="booking-modal-actions">
+                    <button class="booking-secondary-button" id="back-to-calendar" type="button">Back</button>
+                    <button class="booking-primary-button" id="finish-booking" type="button">Done</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="../../js/User-side/user-side.js"></script>
 </body>
 
 </html>

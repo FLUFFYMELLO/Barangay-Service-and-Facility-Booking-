@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Creation Requests</title>
+    <link rel="stylesheet" href="../../css/Admin-side/account-requests.css">
+</head>
+
+<body>
+
+    <!--HEADER-->
+    <div class="header-bar">
+        <div class="header-contents" id="left-content">
+            <div id="logo-placeholder"></div>
+            Barangay Portal <span id="admin-tag">Admin</span>
+        </div>
+
+        <div class="header-contents" id="middle-content">
+            <a class="nav-link" href="Dashboard.html">Dashboard</a>
+            <a class="nav-link" href="Facility-bookings.html">Facility Bookings</a>
+            <a class="nav-link" href="Equipment-bookings.html">Equipment Bookings</a>
+            <a class="nav-link active" href="Account-requests.html">Account Creation Requests</a>
+        </div>
+
+        <div class="header-contents" id="right-content">
+            <a id="logout-btn" href="../General/login.html">Log Out</a>
+        </div>
+    </div>
+
+    <!-- Page title -->
+    <div class="welcome-text">
+        <div>
+            <h2 class="welcome-title">Account Creation Requests</h2>
+            <p>Verify resident details, uploaded valid ID, and live selfie before granting account access.</p>
+        </div>
+    </div>
+
+    <div class="booking-contents">
+
+        <!--PENDING APPLICATIONS-->
+        <div class="table-heading">
+            <h2>Pending resident applications</h2>
+            <span class="table-count">2 pending requests</span>
+        </div>
+        <p class="table-note">Review each applicant before approving.</p>
+
+        <div class="table-container">
+            <table class="booking-table">
+                <thead>
+                    <tr>
+                        <th>Request</th>
+                        <th>Applicant / email</th>
+                        <th>Barangay address</th>
+                        <th>Valid ID photo</th>
+                        <th>Live selfie</th>
+                        <th>Submitted</th>
+                        <th>Status</th>
+                        <th>Review</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>AC-001</td>
+                        <td>
+                            <div class="applicant-name">Winter</div>
+                            <div class="applicant-email">winter@example.com</div>
+                        </td>
+                        <td>Purok 1, Block 2<br>Lot 8</td>
+                        <td>
+                            <div class="id-preview">
+                                <div class="id-photo"></div>
+                                <div class="id-lines"><i></i><i></i><i></i></div>
+                            </div>
+                        </td>
+                        <td><div class="selfie-preview"></div></td>
+                        <td>Dec 2, 2026</td>
+                        <td><span class="status status-pending">Pending</span></td>
+                        <td><button class="review-btn" data-request="AC-001" data-name="Winter">Review</button></td>
+                    </tr>
+                    <tr>
+                        <td>AC-002</td>
+                        <td>
+                            <div class="applicant-name">Uncle Dags</div>
+                            <div class="applicant-email">uncledags@example.com</div>
+                        </td>
+                        <td>Purok 3, Block 4<br>Lot 12</td>
+                        <td>
+                            <div class="id-preview">
+                                <div class="id-photo"></div>
+                                <div class="id-lines"><i></i><i></i><i></i></div>
+                            </div>
+                        </td>
+                        <td><div class="selfie-preview second"></div></td>
+                        <td>Dec 2, 2026</td>
+                        <td><span class="status status-pending">Pending</span></td>
+                        <td><button class="review-btn" data-request="AC-002" data-name="Uncle Dags">Review</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <p id="review-message"></p>
+
+        <!--RESIDENT DIRECTORY-->
+        <div class="second-table">
+            <div class="table-heading">
+                <h2>Resident directory</h2>
+                <span class="table-count">6 sample residents</span>
+            </div>
+            <p class="table-note">Sample records · prototype only</p>
+
+            <div class="table-container">
+                <table class="booking-table">
+                    <thead>
+                        <tr>
+                            <th>Resident ID</th>
+                            <th>Resident</th>
+                            <th>Address</th>
+                            <th>Registered</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td>RS-001</td>
+                        <td class="resident-name">Maria Santos</td>
+                        <td>Purok 1</td>
+                        <td>Nov 12, 2026</td>
+                        <td><span class="status status-verified">Verified</span></td>
+                    </tr>
+                    <tr>
+                        <td>RS-002</td>
+                        <td class="resident-name">Juan Dela Cruz</td>
+                        <td>Purok 2</td>
+                        <td>Nov 13, 2026</td>
+                        <td><span class="status status-verified">Verified</span></td>
+                    </tr>
+                    <tr>
+                        <td>RS-003</td>
+                        <td class="resident-name">Ana Reyes</td>
+                        <td>Purok 3</td>
+                        <td>Nov 14, 2026</td>
+                        <td><span class="status status-verified">Verified</span></td>
+                    </tr>
+                    <tr>
+                        <td>RS-004</td>
+                        <td class="resident-name">Carlo Mendoza</td>
+                        <td>Purok 1</td>
+                        <td>Nov 15, 2026</td>
+                        <td><span class="status status-verified">Verified</span></td>
+                    </tr>
+                    <tr>
+                        <td>RS-005</td>
+                        <td class="resident-name">Elena Garcia</td>
+                        <td>Purok 2</td>
+                        <td>Nov 16, 2026</td>
+                        <td><span class="status status-verified">Verified</span></td>
+                    </tr>
+                    <tr>
+                        <td>RS-006</td>
+                        <td class="resident-name">Ramon Flores</td>
+                        <td>Purok 3</td>
+                        <td>Nov 17, 2026</td>
+                        <td><span class="status status-verified">Verified</span></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="../../js/Admin-side/account-requests.js"></script>
+</body>
+
+</html>

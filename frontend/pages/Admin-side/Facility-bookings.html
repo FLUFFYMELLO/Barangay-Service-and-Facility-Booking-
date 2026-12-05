@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facility Bookings</title>
+    <link rel="stylesheet" href="../../css/Admin-side/bookings.css">
+</head>
+
+<body>
+
+    <!--HEADER-->
+    <div class="header-bar">
+        <div class="header-contents" id="left-content">
+            <div id="logo-placeholder"></div>
+            Barangay Portal <span id="admin-tag">Admin</span>
+        </div>
+
+        <div class="header-contents" id="middle-content">
+            <a class="nav-link" href="Dashboard.html">Dashboard</a>
+            <a class="nav-link active" href="Facility-bookings.html">Facility Bookings</a>
+            <a class="nav-link" href="Equipment-bookings.html">Equipment Bookings</a>
+            <a class="nav-link" href="Account-requests.html">Account Creation Requests</a>
+        </div>
+
+        <div class="header-contents" id="right-content">
+            <a id="logout-btn" href="../General/login.html">Log Out</a>
+        </div>
+    </div>
+
+    <!-- Page title -->
+    <div class="welcome-text">
+        <div>
+            <h2 class="welcome-title">Facility Bookings</h2>
+            <p>Review pending facility bookings and upcoming reservations.</p>
+        </div>
+    </div>
+
+    <!-- Table -->
+    <div class="booking-contents">
+        <div class="table-heading">
+            <h2>Booking requests</h2>
+            <span class="table-count">6 pending bookings</span>
+        </div>
+        <p class="table-note">Sample records · prototype only</p>
+
+        <div class="table-container">
+            <table class="booking-table">
+                <thead>
+                    <tr>
+                        <th>Request ID</th>
+                        <th>Resident</th>
+                        <th>Facility</th>
+                        <th>Quantity</th>
+                        <th>Requested date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>FB-001</td>
+                        <td class="resident-name">Maria Santos</td>
+                        <td>Covered court</td>
+                        <td>1</td>
+                        <td>Dec 2, 2026</td>
+                        <td><span class="status status-pending">Pending</span></td>
+                    </tr>
+                    <tr>
+                        <td>FB-002</td>
+                        <td class="resident-name">Juan Dela Cruz</td>
+                        <td>Multi-purpose hall</td>
+                        <td>1</td>
+                        <td>Dec 3, 2026</td>
+                        <td><span class="status status-pending">Pending</span></td>
+                    </tr>
+                    <tr>
+                        <td>FB-003</td>
+                        <td class="resident-name">Ana Reyes</td>
+                        <td>Outdoor Event Place</td>
+                        <td>1</td>
+                        <td>Dec 4, 2026</td>
+                        <td><span class="status status-pending">Pending</span></td>
+                    </tr>
+                    <tr>
+                        <td>FB-004</td>
+                        <td class="resident-name">Carlo Mendoza</td>
+                        <td>Covered court</td>
+                        <td>1</td>
+                        <td>Dec 5, 2026</td>
+                        <td><span class="status status-pending">Pending</span></td>
+                    </tr>
+                    <tr>
+                        <td>FB-005</td>
+                        <td class="resident-name">Elena Garcia</td>
+                        <td>Multi-purpose hall</td>
+                        <td>1</td>
+                        <td>Dec 6, 2026</td>
+                        <td><span class="status status-pending">Pending</span></td>
+                    </tr>
+                    <tr>
+                        <td>FB-006</td>
+                        <td class="resident-name">Ramon Flores</td>
+                        <td>Outdoor Event Place</td>
+                        <td>1</td>
+                        <td>Dec 7, 2026</td>
+                        <td><span class="status status-pending">Pending</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</body>
+
+</html>
