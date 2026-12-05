@@ -43,6 +43,7 @@ const retakeBtn = document.getElementById("retakeBtn");
 
 let stream = null;
 let selfieTaken = false;
+let selfieBlob = null;
 
 function stopCamera() {
   if (stream) {
@@ -87,18 +88,26 @@ captureBtn.addEventListener("click", function () {
   ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
   ctx.restore();
 
-  selfiePreview.src = canvas.toDataURL("image/png");
-  selfiePreview.style.display = "block";
-  video.style.display = "none";
-  captureBtn.style.display = "none";
-  retakeBtn.style.display = "inline-block";
-  cameraStatus.textContent = "Selfie captured successfully.";
-  selfieTaken = true;
-  stopCamera();
+  canvas.toBlob(function (blob) {
+    if (!blob) {
+      cameraStatus.textContent = "Could not capture the photo. Please try again.";
+      return;
+    }
+    selfieBlob = blob;
+    selfieTaken = true;
+    selfiePreview.src = URL.createObjectURL(blob);
+    selfiePreview.style.display = "block";
+    video.style.display = "none";
+    captureBtn.style.display = "none";
+    retakeBtn.style.display = "inline-block";
+    cameraStatus.textContent = "Selfie captured successfully.";
+    stopCamera();
+  }, "image/jpeg", 0.9);
 });
 
 retakeBtn.addEventListener("click", function () {
   selfieTaken = false;
+  selfieBlob = null;
   startCamera();
 });
 
@@ -107,104 +116,129 @@ window.addEventListener("pagehide", stopCamera);
 // Require valid ID and selfie before submitting
 document.getElementById("registerForm").addEventListener("submit", async function (e) {
   e.preventDefault();
-  if (!validIdInput.files || validIdInput.files.length === 0) {
-    e.preventDefault();
-    alert("Please attach a photo of your Valid ID before registering.");
+  const registerButton = this.querySelector('button[type="submit"]');
+  if (registerButton.disabled) {
     return;
   }
+  registerButton.disabled = true;
 
-  if (!selfieTaken) {
-    e.preventDefault();
-    alert("Please take a live selfie photo before registering.");
-    return;
+  try {
+    if (!validIdInput.files || validIdInput.files.length === 0) {
+      alert("Please attach a photo of your Valid ID before registering.");
+      return;
+    }
+
+    if (!selfieTaken || !selfieBlob) {
+      alert("Please take a live selfie photo before registering.");
+      return;
+    }
+
+    const email =
+      document.getElementById("email").value;
+
+    const password =
+      document.getElementById("password").value;
+
+    const { data, error } =
+      await client.auth.signUp({
+        email,
+        password
+      });
+    if (error) {
+      console.error(error);
+      alert(error.message);
+      return;
+    }
+
+    console.log("SIGNUP DATA FULL:", JSON.stringify(data, null, 2));
+    console.log("USER CREATED:", data.user);
+
+    const userId = data.user.id;
+    const idFile = validIdInput.files[0];
+    const extension = idFile.name.includes(".")
+      ? idFile.name.split(".").pop().toLowerCase()
+      : "";
+    const safeExtension = /^[a-z0-9]{1,10}$/.test(extension) ? extension : "jpg";
+    const idFileName = `${userId}-id-${Date.now()}.${safeExtension}`;
+
+    const { data: uploadData, error: uploadError } =
+      await client.storage
+        .from("resident-ids")
+        .upload(
+          idFileName,
+          idFile
+        );
+
+    console.log("ID UPLOAD DATA:", uploadData);
+    console.log("ID UPLOAD ERROR:", uploadError);
+
+    if (uploadError) {
+      alert(uploadError.message);
+      return;
+    }
+
+    const selfieFileName = `${userId}-selfie-${Date.now()}.jpg`;
+
+    const { data: selfieData, error: selfieError } =
+      await client.storage
+        .from("resident-live-photos")
+        .upload(selfieFileName, selfieBlob, { contentType: "image/jpeg" });
+
+    console.log("SELFIE UPLOAD DATA:", selfieData);
+    console.log("SELFIE UPLOAD ERROR:", selfieError);
+
+    if (selfieError) {
+      alert(selfieError.message);
+      return;
+    }
+    const { error: profileError } =
+      await client
+        .from("profiles")
+        .insert([
+          {
+            id: userId,
+            role: "resident",
+            account_status: "pending",
+            is_active: true
+          }
+        ]);
+
+    console.log("USER ID:", userId);
+    if (profileError) {
+      console.error("PROFILE ERROR FULL:", profileError);
+      alert(profileError.message);
+      return;
+    }
+    const fullName =
+      document.getElementById("fullname").value;
+
+    const address =
+      document.getElementById("address").value;
+
+    const { error: residentError } =
+      await client
+        .from("resident_profiles")
+        .insert([
+          {
+            id: userId,
+            full_name: fullName,
+            barangay_address: address,
+            id_photo_url: idFileName,
+            live_photo_url: selfieFileName
+          }
+        ]);
+
+    if (residentError) {
+      console.error("RESIDENT ERROR FULL:", residentError);
+      alert(residentError.message);
+      return;
+    }
+
+    alert(
+      "Registration submitted successfully. Please wait for admin approval."
+    );
+    window.location.href = "login.html";
+  } finally {
+    registerButton.disabled = false;
   }
-
-  const email =
-    document.getElementById("email").value;
-
-  const password =
-    document.getElementById("password").value;
-
-  const { data, error } =
-    await client.auth.signUp({
-      email,
-      password
-    });
-  if (error) {
-    console.error(error);
-    alert(error.message);
-    return;
-  }
-
-  console.log("SIGNUP DATA FULL:", JSON.stringify(data, null, 2));
-  console.log("SIGNUP ERROR FULL:", error);
-
-  if (error) {
-    console.error("SIGNUP ERROR:", error);
-    alert(error.message);
-    return;
-  }
-
-  console.log("USER CREATED:", data.user);
-
-  // const { error: loginError } =
-  //   await client.auth.signInWithPassword({
-  //     email,
-  //     password
-  //   });
-
-  // if (loginError) {
-  //   console.error("LOGIN ERROR:", loginError);
-  //   alert(loginError.message);
-  //   return;
-  // }
-
-  const userId = data.user.id;
-
-  const { error: profileError } =
-    await client
-      .from("profiles")
-      .insert([
-        {
-          id: userId,
-          role: "resident",
-          account_status: "pending",
-          is_active: true
-        }
-      ]);
-
-  console.log("USER ID:", userId);
-  if (profileError) {
-    console.error("PROFILE ERROR FULL:", profileError);
-    alert(profileError.message);
-    return;
-  }
-  const fullName =
-    document.getElementById("fullname").value;
-
-  const address =
-    document.getElementById("address").value;
-
-  const { error: residentError } =
-    await client
-      .from("resident_profiles")
-      .insert([
-        {
-          id: userId,
-          full_name: fullName,
-          barangay_address: address,
-          id_photo_url: "temp",
-          live_photo_url: "temp"
-        }
-      ]);
-
-  if (residentError) {
-    console.error("RESIDENT ERROR FULL:", residentError);
-    alert(residentError.message);
-    return;
-  }
-
-  alert(
-    "Registration submitted successfully. Please wait for admin approval."
-  );
 });
