@@ -1,6 +1,9 @@
 "use strict";
 
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", async function () {
+    const session = await requireAuth();
+    if (!session) return; // Stops the rest of the page from running while redirecting
+
     const cards = document.querySelectorAll(".booking-options");
     const availabilityStoragePrefix = "barangayPortalAvailability:";
     const statusOverlay = document.getElementById("status-card-overlay");

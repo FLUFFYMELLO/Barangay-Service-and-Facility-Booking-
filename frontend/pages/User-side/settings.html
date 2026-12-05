@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings</title>
+    <script src="../../js/User-side/settings.js"></script>
+    <link rel="stylesheet" href="../../css/User-side/Settings.css">
+</head>
+
+<body>
+
+    <!--HEADER-->
+    <div class="header-bar">
+        <div class="header-contents" id="left-content">
+            Barangay Portal <span id="resident-tag">Resident</span>
+        </div>
+
+        <div class="header-contents" id="right-content">
+            <a class="header-link" href="Main-Menu.html">Browse services</a>
+            <a class="header-link" href="../General/login.html">Log Out</a>
+        </div>
+    </div>
+
+    <!-- Settings -->
+    <div class="settings-contents">
+        <h1 class="settings-title">Settings</h1>
+
+        <!--TABS-->
+        <div class="settings-tabs">
+            <a class="tab-btn" href="#">Profile</a>
+            <a class="tab-btn active" href="Settings.html">History</a>
+        </div>
+
+        <!--REQUEST HISTORY-->
+        <h2 class="history-title">Request history</h2>
+        <p class="history-subtitle">Review your bookings or cancel an active request to return its quantity to stock.</p>
+
+        <div class="table-container">
+            <table class="history-table">
+                <thead>
+                    <tr>
+                        <th>Request ID</th>
+                        <th>Item / facility</th>
+                        <th>Date</th>
+                        <th>Quantity</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr data-item="Tables" data-quantity="6">
+                        <td>EQ-002</td>
+                        <td>Tables</td>
+                        <td>Dec 3, 2026</td>
+                        <td>6</td>
+                        <td><span class="status status-pending">Pending</span></td>
+                        <td><button class="cancel-btn" type="button">Cancel</button></td>
+                    </tr>
+                    <tr data-item="Multi-purpose hall" data-quantity="1">
+                        <td>FB-002</td>
+                        <td>Multi-purpose hall</td>
+                        <td>Dec 3, 2026</td>
+                        <td>1</td>
+                        <td><span class="status status-pending">Pending</span></td>
+                        <td><button class="cancel-btn" type="button">Cancel</button></td>
+                    </tr>
+                    <tr data-item="Monobloc chairs" data-quantity="10">
+                        <td>EQ-003</td>
+                        <td>Monobloc chairs</td>
+                        <td>Nov 20, 2026</td>
+                        <td>10</td>
+                        <td><span class="status status-completed">Completed</span></td>
+                        <td><span class="no-action">No active request</span></td>
+                    </tr>
+                    <tr data-item="Tent" data-quantity="1">
+                        <td>EQ-004</td>
+                        <td>Tent</td>
+                        <td>Nov 19, 2026</td>
+                        <td>1</td>
+                        <td><span class="status status-cancelled">Cancelled</span></td>
+                        <td><span class="no-action">No active request</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!--NOTES-->
+        <p class="footer-note">Cancelling releases the full requested quantity for that item and date.</p>
+
+        <!--STOCK SUMMARY-->
+        <div class="stock-summary" data-item="Tables" data-available="14">
+            <span class="stock-summary-item">Tables &middot; December 3</span>
+            <span class="stock-summary-text" id="stock-summary-text">14 available after your 6-table request</span>
+        </div>
+    </div>
+
+</body>
+
+</html>
