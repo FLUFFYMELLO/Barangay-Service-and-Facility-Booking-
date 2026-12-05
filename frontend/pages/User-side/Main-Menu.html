@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home</title>
+    <title>Barangay Service and Facility Booking Portal</title>
     <link rel="stylesheet" href="../../css/User-side/Main-Menu.css">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="../../js/General/supabase-client.js" defer></script>
@@ -26,10 +26,7 @@
         </div>
 
         <div class="header-contents" id="middle-content">
-            <input type="text" placeholder="Ask away" id="search-box" aria-label="Search">
-            <button id="search-btn" aria-label="Search">
-                <img id="button-icon" src="https://cdn-icons-png.flaticon.com/128/151/151773.png" alt="Search icon">
-            </button>
+            <h1 id="portal-title">Barangay Service and Facility Booking Portal</h1>
         </div>
 
         <div class="header-contents" id="right-content">
@@ -285,7 +282,6 @@
                         <dd id="review-quantity"></dd>
                     </div>
                 </dl>
-                <p class="booking-review-note">Prototype preview only. No booking will be sent.</p>
                 <div class="booking-modal-actions">
                     <button class="booking-secondary-button" id="back-to-calendar" type="button">Back</button>
                     <button class="booking-primary-button" id="finish-booking" type="button">Done</button>
@@ -294,15 +290,22 @@
         </section>
     </div>
 
-        <!-- Chatbot Widget -->
-    <div id="chat-widget">
-        <strong>Barangay Assistant</strong>
-        <div id="chat-messages"></div>
+    <!-- Chat assistant launcher and minimized window -->
+    <button id="chat-launcher" type="button" aria-controls="chat-widget" aria-expanded="false">
+        <span class="chat-launcher-icon" aria-hidden="true"></span>
+        <span>Chat</span>
+    </button>
+    <section id="chat-widget" role="dialog" aria-labelledby="chat-title" hidden>
+        <div class="chat-header">
+            <strong id="chat-title">Barangay Assistant</strong>
+            <button id="chat-minimize" type="button" aria-label="Minimize chat window">&minus;</button>
+        </div>
+        <div id="chat-messages" aria-live="polite"></div>
         <div class="chat-input-row">
-            <input id="chat-input" type="text" placeholder="Ask a question...">
+            <input id="chat-input" type="text" placeholder="Ask a question..." aria-label="Ask the Barangay Assistant">
             <button id="chat-send" type="button">Send</button>
         </div>
-    </div>
+    </section>
 
 </body>
 

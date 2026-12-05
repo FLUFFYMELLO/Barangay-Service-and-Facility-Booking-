@@ -13,6 +13,18 @@ const client = createClient(
   SUPABASE_KEY
 );
 
+// Toggle password visibility without submitting the form.
+const passwordInput = document.getElementById("password");
+const passwordToggle = document.getElementById("togglePassword");
+
+passwordToggle.addEventListener("click", function () {
+  const isPasswordHidden = passwordInput.type === "password";
+  passwordInput.type = isPasswordHidden ? "text" : "password";
+  passwordToggle.textContent = isPasswordHidden ? "Hide" : "Show";
+  passwordToggle.setAttribute("aria-label", isPasswordHidden ? "Hide password" : "Show password");
+  passwordToggle.setAttribute("aria-pressed", String(isPasswordHidden));
+});
+
 console.log(
   document.getElementById("loginForm")
 );

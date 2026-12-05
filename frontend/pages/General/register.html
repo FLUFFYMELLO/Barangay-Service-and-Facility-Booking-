@@ -74,7 +74,31 @@
         </div>
 
         <label class="field-label" for="password">Password</label>
-        <input type="password" id="password" name="password" placeholder="Create a password" required>
+        <div class="password-input-wrapper">
+          <input type="password" id="password" name="password" placeholder="Create a password" required>
+          <button type="button" class="password-toggle" id="togglePassword" aria-controls="password"
+            aria-label="Show password" aria-pressed="false">Show</button>
+        </div>
+
+        <section class="privacy-consent" aria-labelledby="privacyConsentHeading">
+          <h3 id="privacyConsentHeading">Data Privacy Notice</h3>
+          <p class="privacy-summary">
+            Your registration details, Valid ID Photo, and Live Selfie are collected to create your resident account
+            and verify your identity for facility and equipment booking. Uploaded ID and selfie files are stored in
+            Supabase Storage.
+          </p>
+          <a class="privacy-read-link" href="#privacyNotice" id="privacySummaryLink">Read full Privacy Notice</a>
+          <div class="privacy-checkbox-row">
+            <input type="checkbox" id="privacyConsent" name="privacyConsent" required
+              aria-describedby="privacyConsentError">
+            <label for="privacyConsent">
+              I have read the Data Privacy Notice and agree to the collection and processing described in it.
+            </label>
+          </div>
+          <p class="privacy-consent-error" id="privacyConsentError" role="alert" hidden>
+            Please read and agree to the Data Privacy Notice before registering.
+          </p>
+        </section>
 
         <button type="submit" class="btn-primary">Register</button>
       </form>
@@ -83,6 +107,73 @@
       <p class="switch-text">Already have an account? <a href="login.html">Log in here</a></p>
     </div>
   </main>
+
+  <dialog class="privacy-dialog" id="privacyNotice" aria-labelledby="privacyNoticeTitle">
+    <div class="privacy-dialog-header">
+      <h2 id="privacyNoticeTitle">Barangay Portal Privacy Notice (Data Privacy Act of 2012 - RA 10173)</h2>
+      <button type="button" class="privacy-close-button" id="closePrivacyNotice"
+        aria-label="Close privacy notice">X</button>
+    </div>
+    <div class="privacy-dialog-body">
+      <section>
+        <h3>1. Information Collected and Purpose</h3>
+        <p>
+          When you register, Barangay [PLACEHOLDER: Barangay Name] collects your full name, email address,
+          barangay address/purok, password, Valid ID Photo, and Live Selfie to create a resident account and verify
+          your residency and identity for booking barangay facilities or borrowing equipment.
+        </p>
+      </section>
+      <section>
+        <h3>2. Storage and Third-Party Hosting</h3>
+        <p>Your submitted Valid ID Photo and Live Selfie are uploaded to Supabase Storage.</p>
+        <p>
+          [PLACEHOLDER: Specify where account records, passwords, and booking data are stored and whether any other
+          service providers process them.]
+        </p>
+      </section>
+      <section>
+        <h3>3. Retention and Deletion</h3>
+        <p>
+          [PLACEHOLDER: Specify the retention period and deletion trigger for ID photos and selfies, such as deletion
+          within [X] days after verification review or retention while the account remains active.]
+        </p>
+        <p>
+          [PLACEHOLDER: Specify the retention period or deletion event for resident account and booking records.]
+        </p>
+      </section>
+      <section>
+        <h3>4. Security Safeguards</h3>
+        <p>[PLACEHOLDER: Technical Measures - list only verified technical safeguards.]</p>
+        <p>[PLACEHOLDER: Organizational Measures - list only verified organizational safeguards.]</p>
+        <p>[PLACEHOLDER: Physical Measures - list only verified physical safeguards.]</p>
+      </section>
+      <section>
+        <h3>5. Personal Data Breach Notification</h3>
+        <p>
+          If a personal data breach occurs, Barangay [PLACEHOLDER: Barangay Name] will handle containment and
+          notification as required by applicable law and NPC rules.
+        </p>
+      </section>
+      <section>
+        <h3>6. Data Subject Rights and Barangay DPO Contact</h3>
+        <p>
+          Under the Data Privacy Act of 2012 (RA 10173), you have rights as a data subject, including the right to be
+          informed, access, object, rectify, or request erasure/blocking where applicable under law. To raise a privacy
+          concern or submit a request, contact the Barangay Data Protection Officer:
+        </p>
+        <p>DPO Name: [PLACEHOLDER: DPO Name]</p>
+        <p>Email: [PLACEHOLDER: DPO Email Address]</p>
+        <p>Contact Number / Office: [PLACEHOLDER: DPO Phone / Barangay Hall Contact Details]</p>
+      </section>
+    </div>
+    <div class="privacy-dialog-actions">
+      <button type="button" class="btn-outline" id="dismissPrivacyNotice">Close</button>
+    </div>
+  </dialog>
+
+  <footer class="page-footer">
+    <a href="#privacyNotice" id="privacyFooterLink">Data Privacy Notice</a>
+  </footer>
 </body>
 
 </html>

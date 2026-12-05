@@ -183,6 +183,7 @@ form {
 
 /* Text inputs */
 input[type="email"],
+input[type="text"],
 input[type="password"] {
   width: 100%;
   padding: 0.72rem 0.85rem;
@@ -197,9 +198,40 @@ input[type="password"] {
 }
 
 input[type="email"]:focus,
+input[type="text"]:focus,
 input[type="password"]:focus {
   border-color: #1d8fe1;
   background: #ffffff;
+}
+
+.password-input-wrapper {
+  position: relative;
+  margin-bottom: 1rem;
+}
+
+.password-input-wrapper input {
+  margin-bottom: 0;
+  padding-right: 4rem;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 0.85rem;
+  transform: translateY(-50%);
+  border: 0;
+  padding: 0.25rem;
+  background: transparent;
+  color: #1580d6;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.password-toggle:focus-visible {
+  outline: 2px solid #1d8fe1;
+  outline-offset: 2px;
+  border-radius: 3px;
 }
 
 /* Submit button */
