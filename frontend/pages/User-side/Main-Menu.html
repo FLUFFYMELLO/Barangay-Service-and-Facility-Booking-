@@ -5,10 +5,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Home</title>
-    <script src="../../js/User-side/user-side.js"></script>
     <link rel="stylesheet" href="../../css/User-side/Main-Menu.css">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="../../js/General/register.js" defer></script>
+    <script src="../../js/General/supabase-client.js" defer></script>
+    <script src="../../js/General/auth-guard.js" defer></script>
+    <script src="../../js/User-side/user-side.js" defer></script>
+    <script src="../../js/User-side/chatbot.js" defer></script>
 </head>
 
 <body>
@@ -220,9 +222,7 @@
             </section>
         </div>
 
-        <!--NOTES-->
-        <p class="footer-note">Equipment counts show rentable units. Choose a date to check availability for that day.</p>
-        <p class="footer-note small">Calendar availability and bookings in this prototype use sample data.</p>
+
     </div>
 
     <!-- Frontend-only date selection and booking review modal -->
@@ -292,6 +292,16 @@
                 </div>
             </div>
         </section>
+    </div>
+
+        <!-- Chatbot Widget -->
+    <div id="chat-widget">
+        <strong>Barangay Assistant</strong>
+        <div id="chat-messages"></div>
+        <div class="chat-input-row">
+            <input id="chat-input" type="text" placeholder="Ask a question...">
+            <button id="chat-send" type="button">Send</button>
+        </div>
     </div>
 
 </body>
