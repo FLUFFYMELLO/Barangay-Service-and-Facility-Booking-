@@ -1,6 +1,6 @@
 "use strict";
 
-console.log("[portal] user-side.js loaded");
+console.log("[portal] user-side.js loaded (v3: auto-confirm + images)");
 
 document.addEventListener("DOMContentLoaded", async function () {
     const session = await requireAuth();
@@ -110,6 +110,13 @@ document.addEventListener("DOMContentLoaded", async function () {
         return fallback;
     }
 
+    // Accepts a full URL or a path inside the "assets" bucket
+    function resolveImageUrl(value) {
+        if (!value) return "";
+        if (/^(https?:|data:)/i.test(value)) return value;
+        return client.storage.from("assets").getPublicUrl(value).data.publicUrl;
+    }
+
     // ---------- Cards <-> database records ----------
     function getCardType(card) {
         const section = card.parentElement.previousElementSibling;
@@ -144,6 +151,20 @@ document.addEventListener("DOMContentLoaded", async function () {
             value.textContent = isAvailable ? "Available" : "Unavailable";
         }
 
+        // Picture from the "assets" bucket; keeps the old picture if missing or broken
+        const img = card.querySelector(".option-image");
+        if (img) {
+            if (!img.dataset.fallbackSrc) img.dataset.fallbackSrc = img.src;
+            const url = record ? resolveImageUrl(record.imageUrl) : "";
+            img.onerror = function () {
+                console.warn("[portal] image failed to load:", url);
+                img.onerror = null;
+                img.src = img.dataset.fallbackSrc;
+            };
+            img.src = url || img.dataset.fallbackSrc;
+            debugLog("image for", getCardTitle(card), "->", url || "(none, keeping default)");
+        }
+
         button.classList.toggle("available", isAvailable);
         button.classList.toggle("not-available", !isAvailable);
         button.textContent = isAvailable ? "AVAILABLE" : "NOT AVAILABLE";
@@ -152,9 +173,9 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     async function refreshCatalog() {
         const [equipment, facilities, services] = await Promise.all([
-            client.from("equipment").select("equipment_id, equipment_name, total_quantity, is_available"),
-            client.from("facilities").select("facility_id, facility_name, is_available"),
-            client.from("services").select("service_id, service_name, is_available")
+            client.from("equipment").select("equipment_id, equipment_name, total_quantity, is_available, image_url"),
+            client.from("facilities").select("facility_id, facility_name, is_available, image_url"),
+            client.from("services").select("service_id, service_name, is_available, image_url")
         ]);
 
         [equipment, facilities, services].forEach(function (result) {
@@ -166,10 +187,6 @@ document.addEventListener("DOMContentLoaded", async function () {
             console.log("facilities:", facilities.data);
             console.log("equipment:", equipment.data);
             console.log("services:", services.data);
-            (facilities.data || []).forEach(function (r) {
-                console.log("facility", JSON.stringify(r.facility_name),
-                    "is_available =", r.is_available, "(" + typeof r.is_available + ")");
-            });
             console.groupEnd();
         }
 
@@ -177,20 +194,21 @@ document.addEventListener("DOMContentLoaded", async function () {
         (facilities.data || []).forEach(function (r) {
             records.push({
                 type: "facility", id: r.facility_id, name: r.facility_name,
-                total: null, isAvailable: toBool(r.is_available, true)
+                total: null, isAvailable: toBool(r.is_available, true), imageUrl: r.image_url
             });
         });
         (equipment.data || []).forEach(function (r) {
             records.push({
                 type: "equipment", id: r.equipment_id, name: r.equipment_name,
                 total: Number(r.total_quantity) || 0,
-                isAvailable: toBool(r.is_available, true) && Number(r.total_quantity) > 0
+                isAvailable: toBool(r.is_available, true) && Number(r.total_quantity) > 0,
+                imageUrl: r.image_url
             });
         });
         (services.data || []).forEach(function (r) {
             records.push({
                 type: "service", id: r.service_id, name: r.service_name,
-                total: null, isAvailable: toBool(r.is_available, true)
+                total: null, isAvailable: toBool(r.is_available, true), imageUrl: r.image_url
             });
         });
 
@@ -207,9 +225,6 @@ document.addEventListener("DOMContentLoaded", async function () {
                         .map(function (r) { return r.name; }));
             }
             applyRecord(card, type, record || null);
-            debugLog("card", getCardTitle(card), "->", record
-                ? { id: record.id, available: record.isAvailable, total: record.total }
-                : "no record");
         });
     }
 
@@ -288,7 +303,7 @@ document.addEventListener("DOMContentLoaded", async function () {
                     return row.remaining !== resource.total;
                 });
                 console.log("[portal] dates where remaining differs from total (" + resource.total + "):",
-                    reduced.length ? reduced : "NONE - no bookings are being counted for this month");
+                    reduced.length ? reduced : "NONE - no bookings counted this month");
             }
         } else {
             const { data, error } = await client.rpc("facility_reserved_dates", {
@@ -322,10 +337,11 @@ document.addEventListener("DOMContentLoaded", async function () {
             return;
         }
 
+        // Business rule: bookings are confirmed immediately; admin can cancel later
         const row = {
             user_id: user.id,
             booking_date: toISODate(selectedDate),
-            status: "approved"
+            status: "reserved"
         };
         let table;
         if (activeResource.isEquipment) {
@@ -359,7 +375,7 @@ document.addEventListener("DOMContentLoaded", async function () {
             console.log("[portal] availability for that date AFTER booking:", probe.error || probe.data);
         }
 
-        alert("Booking request submitted. Please wait for admin approval.");
+        alert("Booking confirmed! You can view or cancel it in your booking history.");
         closeBookingModal();
         refreshCatalog();
     }
