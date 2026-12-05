@@ -7,6 +7,10 @@
     <title>Settings</title>
     <script src="../../js/User-side/settings.js"></script>
     <link rel="stylesheet" href="../../css/User-side/Settings.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../../js/General/supabase-client.js" defer></script>
+    <script src="../../js/General/auth-guard.js" defer></script>
+    <script src="../../js/User-side/settings.js" defer></script>
 </head>
 
 <body>
@@ -35,7 +39,8 @@
 
         <!--REQUEST HISTORY-->
         <h2 class="history-title">Request history</h2>
-        <p class="history-subtitle">Review your bookings or cancel an active request to return its quantity to stock.</p>
+        <p class="history-subtitle">Review your bookings or cancel an active request to return its quantity to stock.
+        </p>
 
         <div class="table-container">
             <table class="history-table">
@@ -49,39 +54,8 @@
                         <th>Action</th>
                     </tr>
                 </thead>
-                <tbody>
-                    <tr data-item="Tables" data-quantity="6">
-                        <td>EQ-002</td>
-                        <td>Tables</td>
-                        <td>Dec 3, 2026</td>
-                        <td>6</td>
-                        <td><span class="status status-pending">Pending</span></td>
-                        <td><button class="cancel-btn" type="button">Cancel</button></td>
-                    </tr>
-                    <tr data-item="Multi-purpose hall" data-quantity="1">
-                        <td>FB-002</td>
-                        <td>Multi-purpose hall</td>
-                        <td>Dec 3, 2026</td>
-                        <td>1</td>
-                        <td><span class="status status-pending">Pending</span></td>
-                        <td><button class="cancel-btn" type="button">Cancel</button></td>
-                    </tr>
-                    <tr data-item="Monobloc chairs" data-quantity="10">
-                        <td>EQ-003</td>
-                        <td>Monobloc chairs</td>
-                        <td>Nov 20, 2026</td>
-                        <td>10</td>
-                        <td><span class="status status-completed">Completed</span></td>
-                        <td><span class="no-action">No active request</span></td>
-                    </tr>
-                    <tr data-item="Tent" data-quantity="1">
-                        <td>EQ-004</td>
-                        <td>Tent</td>
-                        <td>Nov 19, 2026</td>
-                        <td>1</td>
-                        <td><span class="status status-cancelled">Cancelled</span></td>
-                        <td><span class="no-action">No active request</span></td>
-                    </tr>
+                <tbody id="history-body">
+
                 </tbody>
             </table>
         </div>
@@ -90,9 +64,9 @@
         <p class="footer-note">Cancelling releases the full requested quantity for that item and date.</p>
 
         <!--STOCK SUMMARY-->
-        <div class="stock-summary" data-item="Tables" data-available="14">
-            <span class="stock-summary-item">Tables &middot; December 3</span>
-            <span class="stock-summary-text" id="stock-summary-text">14 available after your 6-table request</span>
+        <div class="stock-summary" id="stock-summary" style="display: none;">
+            <span class="stock-summary-item" id="stock-summary-item"></span>
+            <span class="stock-summary-text" id="stock-summary-text"></span>
         </div>
     </div>
 

@@ -6,9 +6,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Equipment Bookings</title>
     <link rel="stylesheet" href="../../css/Admin-side/bookings.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../../js/General/supabase-client.js" defer></script>
+    <script src="../../js/General/auth-guard.js" defer></script>
+    <script src="../../js/Admin-side/bookings.js" defer></script>
 </head>
 
-<body>
+<body data-kind="equipment">
 
     <!--HEADER-->
     <div class="header-bar">
@@ -33,17 +37,17 @@
     <div class="welcome-text">
         <div>
             <h2 class="welcome-title">Equipment Bookings</h2>
-            <p>Review equipment borrowing requests and scheduled returns.</p>
+            <p>Review equipment reservations. Bookings are confirmed automatically; you can cancel a reservation if needed.</p>
         </div>
     </div>
 
     <!-- Table -->
     <div class="booking-contents">
         <div class="table-heading">
-            <h2>Borrowing requests</h2>
-            <span class="table-count">6 pending requests</span>
+            <h2>Equipment reservations</h2>
+            <span class="table-count" id="bookings-count">Loading...</span>
         </div>
-        <p class="table-note">Sample records · for demo only</p>
+        <p class="table-note"></p>
 
         <div class="table-container">
             <table class="booking-table">
@@ -55,58 +59,10 @@
                         <th>Quantity</th>
                         <th>Requested date</th>
                         <th>Status</th>
+                        <th>Action</th>
                     </tr>
                 </thead>
-                <tbody>
-                    <tr>
-                        <td>EQ-001</td>
-                        <td class="resident-name">Maria Santos</td>
-                        <td>Monobloc chairs</td>
-                        <td>30</td>
-                        <td>Dec 2, 2026</td>
-                        <td><span class="status status-pending">Pending</span></td>
-                    </tr>
-                    <tr>
-                        <td>EQ-002</td>
-                        <td class="resident-name">Juan Dela Cruz</td>
-                        <td>Folding tables</td>
-                        <td>6</td>
-                        <td>Dec 3, 2026</td>
-                        <td><span class="status status-pending">Pending</span></td>
-                    </tr>
-                    <tr>
-                        <td>EQ-003</td>
-                        <td class="resident-name">Ana Reyes</td>
-                        <td>Tent</td>
-                        <td>1</td>
-                        <td>Dec 4, 2026</td>
-                        <td><span class="status status-pending">Pending</span></td>
-                    </tr>
-                    <tr>
-                        <td>EQ-004</td>
-                        <td class="resident-name">Carlo Mendoza</td>
-                        <td>Tent</td>
-                        <td>1</td>
-                        <td>Dec 5, 2026</td>
-                        <td><span class="status status-pending">Pending</span></td>
-                    </tr>
-                    <tr>
-                        <td>EQ-005</td>
-                        <td class="resident-name">Elena Garcia</td>
-                        <td>Monobloc chairs</td>
-                        <td>20</td>
-                        <td>Dec 6, 2026</td>
-                        <td><span class="status status-pending">Pending</span></td>
-                    </tr>
-                    <tr>
-                        <td>EQ-006</td>
-                        <td class="resident-name">Ramon Flores</td>
-                        <td>Folding tables</td>
-                        <td>4</td>
-                        <td>Dec 7, 2026</td>
-                        <td><span class="status status-pending">Pending</span></td>
-                    </tr>
-                </tbody>
+                <tbody id="bookings-body"></tbody>
             </table>
         </div>
     </div>

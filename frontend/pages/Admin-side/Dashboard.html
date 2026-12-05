@@ -6,6 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard - Barangay Portal</title>
     <link rel="stylesheet" href="../../css/Admin-side/Dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../../js/General/supabase-client.js" defer></script>
+    <script src="../../js/General/auth-guard.js" defer></script>
+    <script src="../../js/Admin-side/admin-side.js" defer></script>
 </head>
 
 <body>
@@ -49,7 +53,8 @@
 
             <div class="stat-card">
                 <span class="stat-label">Item &amp; Facility Availability</span>
-                <p class="stat-text">Toggle which barangay facilities, equipment, and services are available for resident booking.</p>
+                <p class="stat-text">Toggle which barangay facilities, equipment, and services are available for
+                    resident booking.</p>
                 <a href="Availability.html" class="manage-btn">Manage Availability</a>
             </div>
         </div>
@@ -145,7 +150,8 @@
         </div>
 
         <!--LEGEND-->
-        <p class="legend">Green = stock available across resources &middot; Red = at least one item is full; check each item before booking.</p>
+        <p class="legend">Green = stock available across resources &middot; Red = at least one item is full &middot;
+            Grey = past date or not open for booking yet (bookings open up to 60 days ahead).</p>
 
     </main>
 
