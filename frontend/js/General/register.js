@@ -1,3 +1,18 @@
+const SUPABASE_URL =
+  "https://dfjxxxlsbiadfecuihkp.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_SESD11pG9VTeZNtf9jKevw_MdjUpG9K";
+
+const { createClient } = supabase;
+
+const client = createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+console.log("Supabase Client:", client);
+
 // Valid ID file preview
 const validIdInput = document.getElementById("validId");
 const idPreview = document.getElementById("idPreview");
@@ -90,7 +105,8 @@ retakeBtn.addEventListener("click", function () {
 window.addEventListener("pagehide", stopCamera);
 
 // Require valid ID and selfie before submitting
-document.getElementById("registerForm").addEventListener("submit", function (e) {
+document.getElementById("registerForm").addEventListener("submit", async function (e) {
+  e.preventDefault();
   if (!validIdInput.files || validIdInput.files.length === 0) {
     e.preventDefault();
     alert("Please attach a photo of your Valid ID before registering.");
@@ -100,5 +116,95 @@ document.getElementById("registerForm").addEventListener("submit", function (e) 
   if (!selfieTaken) {
     e.preventDefault();
     alert("Please take a live selfie photo before registering.");
+    return;
   }
+
+  const email =
+    document.getElementById("email").value;
+
+  const password =
+    document.getElementById("password").value;
+
+  const { data, error } =
+    await client.auth.signUp({
+      email,
+      password
+    });
+  if (error) {
+    console.error(error);
+    alert(error.message);
+    return;
+  }
+
+  console.log("SIGNUP DATA FULL:", JSON.stringify(data, null, 2));
+  console.log("SIGNUP ERROR FULL:", error);
+
+  if (error) {
+    console.error("SIGNUP ERROR:", error);
+    alert(error.message);
+    return;
+  }
+
+  console.log("USER CREATED:", data.user);
+
+  // const { error: loginError } =
+  //   await client.auth.signInWithPassword({
+  //     email,
+  //     password
+  //   });
+
+  // if (loginError) {
+  //   console.error("LOGIN ERROR:", loginError);
+  //   alert(loginError.message);
+  //   return;
+  // }
+
+  const userId = data.user.id;
+
+  const { error: profileError } =
+    await client
+      .from("profiles")
+      .insert([
+        {
+          id: userId,
+          role: "resident",
+          account_status: "pending",
+          is_active: true
+        }
+      ]);
+
+  console.log("USER ID:", userId);
+  if (profileError) {
+    console.error("PROFILE ERROR FULL:", profileError);
+    alert(profileError.message);
+    return;
+  }
+  const fullName =
+    document.getElementById("fullname").value;
+
+  const address =
+    document.getElementById("address").value;
+
+  const { error: residentError } =
+    await client
+      .from("resident_profiles")
+      .insert([
+        {
+          id: userId,
+          full_name: fullName,
+          barangay_address: address,
+          id_photo_url: "temp",
+          live_photo_url: "temp"
+        }
+      ]);
+
+  if (residentError) {
+    console.error("RESIDENT ERROR FULL:", residentError);
+    alert(residentError.message);
+    return;
+  }
+
+  alert(
+    "Registration submitted successfully. Please wait for admin approval."
+  );
 });
