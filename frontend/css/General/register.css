@@ -14,17 +14,17 @@ body {
   padding: 7.75rem 1.25rem 2.5rem;
 }
 
-/* Blue gradient pill navbar */
+/* Blue gradient navbar */
 .navbar {
   position: fixed;
-  top: 1rem;
-  left: 50%;
-  transform: translateX(-50%);
-  width: calc(100% - 2.5rem);
-  max-width: 1160px;
+  top: 0;
+  left: 0;
+  transform: none;
+  width: 100%;
+  max-width: none;
   z-index: 1000;
   padding: 1.50rem 1.5rem;
-  border-radius: 999px;
+  border-radius: 0;
   background: linear-gradient(90deg, #1d8fe1 0%, #26a0f5 65%, #7ec8fa 100%);
   color: #ffffff;
   display: flex;
