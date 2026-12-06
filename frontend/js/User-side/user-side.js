@@ -39,7 +39,15 @@ document.addEventListener("DOMContentLoaded", async function () {
     const previousMonthButton = document.getElementById("previous-month");
     const nextMonthButton = document.getElementById("next-month");
     const finishButton = document.getElementById("finish-booking");
-    const reviewNote = document.querySelector(".booking-review-note");
+    let reviewNote = document.querySelector(".booking-review-note");
+
+    // Creates the note if the HTML does not have it, so the script never crashes
+    if (!reviewNote) {
+        console.warn("[portal] .booking-review-note not found in the HTML, creating it");
+        reviewNote = document.createElement("p");
+        reviewNote.className = "booking-review-note";
+        reviewView.appendChild(reviewNote);
+    }
 
     // Message lines created here so the HTML does not need to change
     const calendarMessage = document.createElement("p");
