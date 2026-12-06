@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Settings</title>
     <script src="../../js/User-side/settings.js"></script>
-    <link rel="stylesheet" href="../../css/User-side/Settings.css">
+    <link rel="stylesheet" href="../../css/User-side/settings.css">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="../../js/General/supabase-client.js" defer></script>
     <script src="../../js/General/auth-guard.js" defer></script>
@@ -31,7 +31,12 @@
     <div class="settings-contents">
         <h1 class="settings-title">Settings</h1>
 
-        
+        <!--TABS-->
+        <div class="settings-tabs">
+            <a class="tab-btn" href="#">Profile</a>
+            <a class="tab-btn active" href="Settings.html">History</a>
+        </div>
+
         <!--REQUEST HISTORY-->
         <h2 class="history-title">Request history</h2>
         <p class="history-subtitle">Review your bookings or cancel an active request to return its quantity to stock.
