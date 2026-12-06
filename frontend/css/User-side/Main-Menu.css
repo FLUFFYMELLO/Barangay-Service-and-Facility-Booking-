@@ -39,43 +39,24 @@ body{
     border-radius: 100px;
 }
 
-#middle-content{ /*Search box and button*/
+#middle-content{ /*Portal title*/
     display: flex;
     align-items: center;
     justify-content: center;
     flex: 1;
+    min-width: 0;
+    padding: 0 12px;
 }
 
-#search-box{
-    flex: 1;
-    max-width: 380px;
-    height: 40px;
-    box-sizing: border-box;
-    border: none;
-    border-top-left-radius: 20px;
-    border-bottom-left-radius: 20px;
-    padding-left: 18px;
-    font-size: 15px;
-    width: 0;
-}
-
-#search-box::placeholder{
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 14px;
-}
-
-#search-btn{
-    height: 40px;
-    width: 50px;
-    background-color: white;
-    border: none;
-    border-top-right-radius: 20px;
-    border-bottom-right-radius: 20px;
-    cursor: pointer;
-}
-
-#button-icon{
-    height: 18px;
+#portal-title{
+    max-width: 700px;
+    margin: 0;
+    color: white;
+    font-size: 23px;
+    line-height: 1.15;
+    font-weight: 700;
+    text-align: center;
+    overflow-wrap: anywhere;
 }
 
 #right-content{ /*Settings*/
@@ -691,6 +672,10 @@ body{
 }
 
 @media (max-width: 600px){
+    #portal-title{
+        font-size: 14px;
+    }
+
     .status-card{
         align-items: stretch;
         flex-direction: column;
@@ -714,4 +699,157 @@ body{
 #barangay-clearance .option-btn-status,
 #barangay-indigency .option-btn-status{
     cursor: default;
+}
+
+#chat-launcher{
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 15;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 14px 18px;
+    background-color: #1d8fe1;
+    color: white;
+    border: none;
+    border-radius: 28px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#chat-launcher:hover{
+    background-color: #1677bd;
+}
+
+.chat-launcher-icon{
+    position: relative;
+    width: 17px;
+    height: 13px;
+    border: 2px solid currentColor;
+    border-radius: 7px;
+}
+
+.chat-launcher-icon::after{
+    position: absolute;
+    bottom: -5px;
+    left: 3px;
+    width: 5px;
+    height: 5px;
+    content: "";
+    background-color: #1d8fe1;
+    border-left: 2px solid currentColor;
+    transform: skewY(-35deg);
+}
+
+#chat-widget{
+    position: fixed;
+    right: 24px;
+    bottom: 88px;
+    z-index: 15;
+    display: flex;
+    flex-direction: column;
+    width: min(360px, calc(100vw - 32px));
+    max-height: min(500px, calc(100vh - 112px));
+    overflow: hidden;
+    background-color: white;
+    border: 1px solid #d5e0e8;
+    border-radius: 14px;
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.25);
+}
+
+#chat-widget[hidden],
+#chat-launcher[hidden]{
+    display: none;
+}
+
+.chat-header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 52px;
+    padding: 0 14px 0 18px;
+    background: linear-gradient(90deg, #1d8fe1 0%, #26a0f5 65%, #7ec8fa 100%);
+    color: white;
+}
+
+#chat-minimize{
+    width: 30px;
+    height: 30px;
+    background-color: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+#chat-messages{
+    flex: 1;
+    min-height: 180px;
+    overflow-y: auto;
+    padding: 12px;
+    background-color: #f7f9fc;
+}
+
+#chat-messages p{
+    margin: 0 0 10px 0;
+    padding: 9px 11px;
+    background-color: white;
+    border: 1px solid #e3eaf0;
+    border-radius: 9px;
+    color: #14304d;
+    font-size: 14px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.chat-input-row{
+    display: flex;
+    gap: 8px;
+    padding: 12px;
+    background-color: white;
+    border-top: 1px solid #e3eaf0;
+}
+
+#chat-input{
+    flex: 1;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid #cbd5df;
+    border-radius: 8px;
+    font: inherit;
+}
+
+#chat-send{
+    padding: 9px 14px;
+    background-color: #1d8fe1;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#chat-launcher:focus-visible,
+#chat-minimize:focus-visible,
+#chat-send:focus-visible{
+    outline: 3px solid #7ec8fa;
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px){
+    #chat-launcher{
+        right: 16px;
+        bottom: 16px;
+    }
+
+    #chat-widget{
+        right: 16px;
+        bottom: 80px;
+        max-height: calc(100vh - 96px);
+    }
 }

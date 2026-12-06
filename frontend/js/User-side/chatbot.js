@@ -1,14 +1,36 @@
 // Sends user chat messages to the Flask scikit-learn API and displays replies
 document.addEventListener("DOMContentLoaded", () => {
+    const launcher = document.getElementById("chat-launcher");
+    const chatWidget = document.getElementById("chat-widget");
+    const minimizeBtn = document.getElementById("chat-minimize");
     const input = document.getElementById("chat-input");
     const sendBtn = document.getElementById("chat-send");
     const messages = document.getElementById("chat-messages");
 
-    if (!input || !sendBtn || !messages) return;
+    if (!launcher || !chatWidget || !minimizeBtn || !input || !sendBtn || !messages) return;
+
+    // Keep the chat window minimized until the resident opens it.
+    function minimizeChat() {
+        chatWidget.hidden = true;
+        launcher.hidden = false;
+        launcher.setAttribute("aria-expanded", "false");
+        launcher.focus();
+    }
+
+    launcher.addEventListener("click", () => {
+        chatWidget.hidden = false;
+        launcher.hidden = true;
+        launcher.setAttribute("aria-expanded", "true");
+        input.focus();
+    });
+
+    minimizeBtn.addEventListener("click", minimizeChat);
 
     function appendMessage(sender, text) {
         const p = document.createElement("p");
-        p.innerHTML = `<strong>${sender}:</strong> ${text}`;
+        const label = document.createElement("strong");
+        label.textContent = `${sender}: `;
+        p.append(label, document.createTextNode(text));
         messages.appendChild(p);
         messages.scrollTop = messages.scrollHeight;
     }
@@ -36,5 +58,11 @@ document.addEventListener("DOMContentLoaded", () => {
     sendBtn.addEventListener("click", sendMessage);
     input.addEventListener("keydown", (e) => {
         if (e.key === "Enter") sendMessage();
+    });
+
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !chatWidget.hidden) {
+            minimizeChat();
+        }
     });
 });

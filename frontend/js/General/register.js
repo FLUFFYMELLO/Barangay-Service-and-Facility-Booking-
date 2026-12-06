@@ -13,6 +13,54 @@ const client = createClient(
 
 console.log("Supabase Client:", client);
 
+// Toggle password visibility without affecting registration.
+const passwordInput = document.getElementById("password");
+const passwordToggle = document.getElementById("togglePassword");
+
+passwordToggle.addEventListener("click", function () {
+  const isPasswordHidden = passwordInput.type === "password";
+  passwordInput.type = isPasswordHidden ? "text" : "password";
+  passwordToggle.textContent = isPasswordHidden ? "Hide" : "Show";
+  passwordToggle.setAttribute("aria-label", isPasswordHidden ? "Hide password" : "Show password");
+  passwordToggle.setAttribute("aria-pressed", String(isPasswordHidden));
+});
+
+const privacyConsent = document.getElementById("privacyConsent");
+const privacyConsentError = document.getElementById("privacyConsentError");
+const privacyNotice = document.getElementById("privacyNotice");
+const privacySummaryLink = document.getElementById("privacySummaryLink");
+const privacyFooterLink = document.getElementById("privacyFooterLink");
+
+function openPrivacyNotice(event) {
+  event.preventDefault();
+  privacyNotice.showModal();
+}
+
+privacySummaryLink.addEventListener("click", openPrivacyNotice);
+privacyFooterLink.addEventListener("click", openPrivacyNotice);
+document.getElementById("closePrivacyNotice").addEventListener("click", function () {
+  privacyNotice.close();
+});
+document.getElementById("dismissPrivacyNotice").addEventListener("click", function () {
+  privacyNotice.close();
+});
+privacyNotice.addEventListener("click", function (event) {
+  if (event.target === privacyNotice) {
+    privacyNotice.close();
+  }
+});
+
+privacyConsent.addEventListener("invalid", function () {
+  privacyConsentError.hidden = false;
+  privacyConsent.setAttribute("aria-invalid", "true");
+});
+privacyConsent.addEventListener("change", function () {
+  if (privacyConsent.checked) {
+    privacyConsentError.hidden = true;
+    privacyConsent.removeAttribute("aria-invalid");
+  }
+});
+
 // Valid ID file preview
 const validIdInput = document.getElementById("validId");
 const idPreview = document.getElementById("idPreview");
@@ -116,6 +164,13 @@ window.addEventListener("pagehide", stopCamera);
 // Require valid ID and selfie before submitting
 document.getElementById("registerForm").addEventListener("submit", async function (e) {
   e.preventDefault();
+  if (!privacyConsent.checked) {
+    privacyConsentError.hidden = false;
+    privacyConsent.setAttribute("aria-invalid", "true");
+    privacyConsent.focus();
+    return;
+  }
+
   const registerButton = this.querySelector('button[type="submit"]');
   if (registerButton.disabled) {
     return;
